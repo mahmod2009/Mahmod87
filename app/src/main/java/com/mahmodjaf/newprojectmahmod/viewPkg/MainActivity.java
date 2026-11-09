@@ -48,6 +48,11 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        btnRegisterUser.setOnClickListener(view -> {
+            Intent i = new Intent(MainActivity.this, activity_register.class);
+            startActivity(i);
+        });
         btnAddScreen.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -55,10 +60,7 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(i);
             }
 
-            public void onClick2(View view) {
-                Intent i = new Intent(MainActivity.this, activity_register.class);
-                startActivity(i);
-            }
+
         });
 
     }
