@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.mahmodjaf.newprojectmahmod.R;
+import com.mahmodjaf.newprojectmahmod.model.MyUserTable.MyUser;
 import com.mahmodjaf.newprojectmahmod.viewmodel.UserViewModel;
 
 public class activity_register extends AppCompatActivity {
@@ -59,7 +61,37 @@ public class activity_register extends AppCompatActivity {
         String password = etPassword.getText().toString().trim();
         String phone = etPhone.getText().toString().trim();
         // فحص المعطيات
+        if (fullName.isEmpty()) {
+            etFullName.setError("Full name is required");
+            etFullName.requestFocus();
+            return;
+        }
+        if (email.isEmpty()) {
+            etEmail.setError("Email is required");
+            etEmail.requestFocus();
+            return;
+        }
+        if (password.isEmpty()) {
+            etPassword.setError("Password is required");
+            etPassword.requestFocus();
+            return;
+        }
+        if (phone.isEmpty()) {
+            etPhone.setError("Phone is required");
+            etPhone.requestFocus();
+            return;
+        }
 
         // حفظ في قاعدة البلنات
+        MyUser user = new MyUser();
+        user.setFullName(fullName);
+        user.setEmail(email);
+        user.setPassw(password);
+        user.setPhone(phone);
+        userViewModel.insert(user);
+        Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
+        finish();
+
+
     }
 }
