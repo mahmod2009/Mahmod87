@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    tools:context=".viewPkg.SignIn">
+    tools:context=".viewPkg.SignInActivity">
 
     <TextView
         android:id="@+id/textView"

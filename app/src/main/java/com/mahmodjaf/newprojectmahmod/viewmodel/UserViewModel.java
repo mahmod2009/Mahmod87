@@ -65,7 +65,7 @@ public class UserViewModel extends AndroidViewModel {
      * @param password كلمة المرور.
      * @return كائن المستخدم إن وجد أو null.
      */
-    public MyUser checkEmailPassw(String email, String password) {
+    public MyUser login(String email, String password) {
         return repository.checkEmailPassw(email, password);
     }
 
