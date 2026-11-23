@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         btnRegisterUser.setOnClickListener(view -> {
-            Intent i = new Intent(MainActivity.this, activity_register.class);
+            Intent i = new Intent(MainActivity.this, activity_signup.class);
             startActivity(i);
         });
         btnAddScreen.setOnClickListener(new View.OnClickListener() {

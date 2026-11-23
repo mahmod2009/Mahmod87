@@ -19,7 +19,7 @@ import com.mahmodjaf.newprojectmahmod.R;
 import com.mahmodjaf.newprojectmahmod.model.MyUserTable.MyUser;
 import com.mahmodjaf.newprojectmahmod.viewmodel.UserViewModel;
 
-public class activity_register extends AppCompatActivity {
+public class activity_signup extends AppCompatActivity {
     private TextView TextView;
     private EditText etFullName;
     private EditText etEmail;
@@ -31,7 +31,7 @@ public class activity_register extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_register);
+        setContentView(R.layout.activity_signup);
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -92,6 +92,8 @@ public class activity_register extends AppCompatActivity {
         Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
         finish();
 
-
+        Intent intent = new Intent(activity_signup.this, SignInActivity.class);
+        startActivity(intent);
+        finish();
     }
-}
+    }

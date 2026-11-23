@@ -47,6 +47,7 @@ public class SignInActivity extends AppCompatActivity {
             public void onClick(View view) {
                 SignInUser();
             }
+
         });
          userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
     }

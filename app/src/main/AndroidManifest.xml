@@ -26,7 +26,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".viewPkg.activity_register"
+            android:name=".viewPkg.activity_signup"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
