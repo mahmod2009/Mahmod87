@@ -41,15 +41,20 @@ public class SignInActivity extends AppCompatActivity {
         etPassword2=findViewById(R.id.etPassword2);
         btnLogIn=findViewById(R.id.btnLogIn);
         btnREGISTER2=findViewById(R.id.btnREGISTER2);
-
+        btnREGISTER2.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View view)
+            {
+                Intent i = new Intent(SignInActivity.this, activity_signup.class);
+                startActivity(i);
+            }
+        });
         btnLogIn.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
-                SignInUser();
-            }
-
+            public void onClick(View view) {SignInUser();}
         });
-         userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
+        userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
     }
     private void SignInUser()
     {
@@ -78,5 +83,8 @@ public class SignInActivity extends AppCompatActivity {
         } else {
             Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
         }
+        Intent intent = new Intent(SignInActivity.this, MainActivity.class);
+        startActivity(intent);
+        finish();
     }
 }
