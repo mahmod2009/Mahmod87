@@ -13,7 +13,7 @@ import com.mahmodjaf.newprojectmahmod.model.MyUserTable.MyUserQuery;
 import com.mahmodjaf.newprojectmahmod.model.MytaskTable.MyTask;
 import com.mahmodjaf.newprojectmahmod.model.MytaskTable.MyTaskQuery;
 
-@Database(entities = {MyUser.class, MySubject.class, MyTask.class}, version = 1)
+@Database(entities = {MyUser.class, MySubject.class, MyTask.class}, version = 2)
     public abstract class AppDataBase extends RoomDatabase {
 
         /**

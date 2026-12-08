@@ -64,6 +64,14 @@ public class SignInActivity extends AppCompatActivity {
         if (email.isEmpty()) {
             etEmailAddress.setError("Email is required");
             etEmailAddress.requestFocus();
+        }   else if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                etEmailAddress.setError("Please enter a valid email address");
+                etEmailAddress.requestFocus();
+                return;
+            }
+        else if (password.length() < 6) {
+            etPassword2.setError("Password must be at least 6 characters long");
+            etPassword2.requestFocus();
             return;
         }
 
