@@ -31,6 +31,7 @@ public class SignInActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_sign_in);
+        userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -81,18 +82,21 @@ public class SignInActivity extends AppCompatActivity {
             return;
         }
 
-        MyUser user = userViewModel.login(email, password);
-        if (user != null) {
-            Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
+          userViewModel.login(email, password).observe(this, user ->
+          {
+              if (user != null) {
+                  Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
+                  Intent intent = new Intent(SignInActivity.this, MainActivity.class);
+                  startActivity(intent);
+                  finish();
 
-            Intent intent = new Intent(SignInActivity.this, MainActivity.class);
-            startActivity(intent);
-            finish();
-        } else {
-            Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
-        }
-        Intent intent = new Intent(SignInActivity.this, MainActivity.class);
-        startActivity(intent);
-        finish();
+              } else {
+                  Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
+              }
+          });
+
+          }
+
+
     }
-}
+
