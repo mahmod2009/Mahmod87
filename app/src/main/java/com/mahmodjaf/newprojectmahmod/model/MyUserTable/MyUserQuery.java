@@ -43,7 +43,7 @@ public interface MyUserQuery {
      * فحص هل المستعمل موجود حسب الايميل وكلمة السر
      */
     @Query("SELECT * FROM MyUser WHERE email = :myEmail AND passw = :myPassw LIMIT 1")
-    MyUser checkEmailPassw(String myEmail, String myPassw);
+    LiveData<MyUser> checkEmailPassw(String myEmail, String myPassw);
 
     /**
      * فحص هل الايميل موجود من قبل

@@ -65,7 +65,7 @@ public class UserRepository {
      * @param password كلمة المرور.
      * @return كائن المستخدم في حال تطابق البيانات أو null إذا لم يوجد.
      */
-    public MyUser checkEmailPassw(String email, String password) {
+    public LiveData<MyUser> checkEmailPassw(String email, String password) {
         return userQuery.checkEmailPassw(email, password);
     }
 
