@@ -66,11 +66,20 @@ public class activity_signup extends AppCompatActivity {
             etFullName.requestFocus();
             return;
         }
+
         if (email.isEmpty()) {
             etEmail.setError("Email is required");
             etEmail.requestFocus();
+        } else if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etEmail.setError("Please enter a valid email address");
+            etEmail.requestFocus();
+            return;
+        } else if (password.length() < 6) {
+            etPassword.setError("Password must be at least 6 characters long");
+            etPassword.requestFocus();
             return;
         }
+
         if (password.isEmpty()) {
             etPassword.setError("Password is required");
             etPassword.requestFocus();
@@ -81,6 +90,7 @@ public class activity_signup extends AppCompatActivity {
             etPhone.requestFocus();
             return;
         }
+
 
         // حفظ في قاعدة البلنات
         MyUser user = new MyUser();
